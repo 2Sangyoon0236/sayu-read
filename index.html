@@ -321,6 +321,8 @@ $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1)
 let sw0
 $('spread').addEventListener('touchstart',e=>{sw0=e.touches.length===1?e.touches[0]:null},{passive:true})
 $('spread').addEventListener('touchend',e=>{let t=e.changedTouches[0];if(!sw0||$('box').open||!getSelection().isCollapsed){sw0=null;return}let dx=t.clientX-sw0.clientX,dy=t.clientY-sw0.clientY;sw0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){if(window.visualViewport&&window.visualViewport.scale>1.05)return;turn(dx<0?1:-1)}},{passive:true})
+let wx=0,wlock=0
+$('spread').addEventListener('wheel',e=>{if(e.ctrlKey||$('box').open||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();let now=Date.now();if(now<wlock)return;wx+=e.deltaX;if(Math.abs(wx)>90){let d=wx>0?1:-1;wx=0;wlock=now+700;turn(d)}else{setTimeout(()=>{wx=0},250)}},{passive:false})
 document.onkeydown=e=>{if(!$('box').open&&!$('reader').hidden){if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}}
 $('literal').onclick=()=>active?openText(active,0):go(0);$('easy').onclick=()=>active?openText(active,1):go(6);mobile.onchange=paint
 function modal(title,content){$('box').innerHTML='<div class=row><h2>'+title+'</h2><button id=close aria-label="닫기">✕</button></div>'+content;$('close').onclick=closeBox;$('box').showModal()}
